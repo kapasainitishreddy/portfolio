@@ -15,6 +15,14 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - base_path: /portfolio
+            site_url: https://kapasainitishreddy.github.io/portfolio
+          - base_path: ""
+            site_url: https://sainitishreddykapa.cv
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,7 +35,8 @@ jobs:
         env:
           STATIC_EXPORT: "true"
           NEXT_PUBLIC_STATIC_EXPORT: "true"
-          NEXT_PUBLIC_SITE_URL: https://kapasainitishreddy.github.io/portfolio
+          PAGES_BASE_PATH: ${{ matrix.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ matrix.site_url }}
         run: |
           rm -rf src/app/api
           npm run build
