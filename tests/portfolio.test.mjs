@@ -83,3 +83,30 @@ test("desktop kitten is a lightweight and optional local video", () => {
   assert.ok(fs.statSync("public/media/desktop-kitten.mp4").size < 100_000);
   assert.ok(fs.statSync("public/media/desktop-kitten-poster.webp").size < 20_000);
 });
+
+test("static configuration supports both project and custom-domain URLs", async () => {
+  const originalStatic = process.env.STATIC_EXPORT;
+  const originalPath = process.env.PAGES_BASE_PATH;
+  try {
+    process.env.STATIC_EXPORT = "true";
+    delete process.env.PAGES_BASE_PATH;
+    const project = (await import("../next.config.mjs?project-url")).default;
+    assert.equal(project.basePath, "/portfolio");
+    assert.equal(project.env.NEXT_PUBLIC_BASE_PATH, "/portfolio");
+    process.env.PAGES_BASE_PATH = "";
+    const root = (await import("../next.config.mjs?custom-domain")).default;
+    assert.equal(root.basePath, "");
+    assert.equal(root.assetPrefix, "");
+    assert.equal(root.env.NEXT_PUBLIC_BASE_PATH, "");
+    process.env.STATIC_EXPORT = "false";
+    process.env.PAGES_BASE_PATH = "/portfolio";
+    const server = (await import("../next.config.mjs?server")).default;
+    assert.equal(server.env.NEXT_PUBLIC_BASE_PATH, "");
+    assert.equal(server.output, undefined);
+  } finally {
+    if (originalStatic === undefined) delete process.env.STATIC_EXPORT;
+    else process.env.STATIC_EXPORT = originalStatic;
+    if (originalPath === undefined) delete process.env.PAGES_BASE_PATH;
+    else process.env.PAGES_BASE_PATH = originalPath;
+  }
+});
