@@ -3,8 +3,9 @@
 // optimization, no custom headers). The default build (Vercel, `next dev`)
 // keeps the API route, image optimization, and security headers.
 const isStaticExport = process.env.STATIC_EXPORT === "true";
-// GitHub Pages serves this repo at /portfolio, not the domain root.
-const basePath = isStaticExport ? "/portfolio" : "";
+// GitHub Pages supplies /portfolio for the project URL and an empty string
+// for a custom apex domain. Keep the historical path for local static builds.
+const basePath = isStaticExport ? (process.env.PAGES_BASE_PATH ?? "/portfolio") : "";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -13,7 +14,7 @@ const nextConfig = {
   ...(isStaticExport && {
     output: "export",
     basePath,
-    assetPrefix: `${basePath}/`,
+    assetPrefix: basePath,
     trailingSlash: true,
   }),
   // Exposed to client code so plain <a href> / next/image string sources
