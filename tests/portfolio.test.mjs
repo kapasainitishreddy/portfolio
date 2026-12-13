@@ -10,6 +10,7 @@ test("portfolio has no personal-photo assets or references", () => {
     read("src/app/page.tsx"),
     read("src/app/layout.tsx"),
     read("src/components/portfolio/EditorialPortfolio.tsx"),
+    read("src/components/portfolio/HiringPortfolio.tsx"),
     read("src/components/portfolio/PortfolioV4.tsx"),
   ].join("\n");
   assert.doesNotMatch(source, /portrait|profile\.webp|headshot|avatar/i);
@@ -19,6 +20,7 @@ test("static homepage and retro edition use their own recruiter layouts", () => 
   const page = read("src/app/page.tsx");
   const retro = read("src/app/retro/page.tsx");
   const editorial = read("src/components/portfolio/EditorialPortfolio.tsx");
+  const hiring = read("src/components/portfolio/HiringPortfolio.tsx");
   const portfolio = read("src/components/portfolio/PortfolioV4.tsx");
   const css = read("src/app/portfolio-v4.css");
 
@@ -26,7 +28,9 @@ test("static homepage and retro edition use their own recruiter layouts", () => 
   assert.match(retro, /PortfolioV4/);
   assert.match(editorial, /withBasePath\("\/retro\/"\)/);
   assert.match(portfolio, /withBasePath\("\/"\)/);
-  assert.match(editorial, /withBasePath\(site\.resumeUrl\)/);
+  assert.match(hiring, /withBasePath\(site\.resumeUrl\)/);
+  assert.match(editorial, /<HiringPortfolio>/);
+  assert.match(hiring, /Add to cart/);
   assert.match(editorial, /<EditorialCaseStudy /);
   assert.doesNotMatch(page, /PortfolioDock|ThreeArtifact|DocsArticle|DocsContents/);
   assert.match(portfolio, /Engineer/);
