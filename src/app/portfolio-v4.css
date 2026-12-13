@@ -24,8 +24,8 @@
   --retro-inset-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #dfdfdf;
 }
 
-html { scroll-padding-top: 122px; background: var(--retro-face); }
-body {
+html:has(.portfolio-v4) { scroll-padding-top: 122px; background: var(--retro-face); }
+body:has(.portfolio-v4) {
   margin: 0;
   background: var(--retro-face);
   color: var(--retro-ink);
@@ -573,7 +573,7 @@ body {
   .v4-flow-node { flex-basis: 102px; }
 }
 @media (max-width: 720px) {
-  html { scroll-padding-top: 142px; }
+  html:has(.portfolio-v4) { scroll-padding-top: 142px; }
   .v4-shell, .retro-desktop-shortcuts { width: min(calc(100% - 20px), 1024px); }
   .v4-brand-copy small { font-size: 10px; }
   .v4-header-inner { gap: 10px; }
@@ -630,7 +630,7 @@ body {
   .retro-task-button { font-size: 10px; padding-inline: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html:has(.portfolio-v4) { scroll-behavior: auto; }
   .portfolio-v4 *, .portfolio-v4 *::before, .portfolio-v4 *::after { animation: none !important; transition: none !important; }
   .retro-marquee-track { transform: none; }
   .v4-hero h1 span { color: #000080; }

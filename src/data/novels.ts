@@ -91,3 +91,16 @@ export const novels: Novel[] = [
     coverKey: "cityDrinking",
   },
 ];
+
+const coverByKey: Partial<Record<NovelCoverKey, string>> = {
+  stillFiguringItOut: "/book-covers/still-figuring-it-out.webp",
+  bareMinimum: "/book-covers/bare-minimum.webp",
+  regret: "/book-covers/regret.webp",
+  catWhoStayed: "/book-covers/the-cat-who-stayed.webp",
+  wolfOneRedMonsoon: "/book-covers/wolf-one-red-monsoon.webp",
+};
+
+export const featuredBooks = novels.flatMap((book) => {
+  const cover = book.coverKey && coverByKey[book.coverKey];
+  return cover ? [{ ...book, cover }] : [];
+}).slice(0, 4);
