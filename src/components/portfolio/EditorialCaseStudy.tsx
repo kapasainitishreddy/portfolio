@@ -3,7 +3,7 @@ import { ArrowIcon } from "./icons";
 
 export default function EditorialCaseStudy({ project, scene }: { project: FlagshipCaseStudy; scene: number }) {
   return (
-    <details className="editorial-case" id={project.id}>
+    <details className="editorial-case" id={project.id} data-case-study>
       <summary className="editorial-case-summary">
         <span className="editorial-label editorial-case-domain">Scene {String(scene).padStart(2, "0")}</span>
         <span className="editorial-case-title">{project.short}</span>

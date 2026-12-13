@@ -127,7 +127,7 @@ export default function HiringPortfolio({ children }: { children: ReactNode }) {
         </a>
         <nav className="editorial-nav" aria-label="Portfolio">
           <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
+          <a href="#general">General</a>
           <a href="#writing">Writing</a>
           <a className="hiring-mobile-resume" href={withBasePath(site.resumeUrl)}>Résumé</a>
         </nav>

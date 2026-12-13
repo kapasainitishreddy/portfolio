@@ -1,15 +1,17 @@
 import Image from "next/image";
 import DesktopCat from "@/components/portfolio/DesktopCat";
 import { about, hero, site, socials, stackGroups } from "@/data/site";
-import { experience } from "@/data/experience";
 import { flagshipCaseStudies } from "@/data/flagshipCaseStudies";
 import { featuredBooks } from "@/data/novels";
 import { buildingItems } from "@/data/building";
 import { withBasePath } from "@/lib/basePath";
+import CaseStudyDeepLinks from "./CaseStudyDeepLinks";
+import GeneralOverview from "./GeneralOverview";
 
 export default function PortfolioV4() {
   return (
     <div className="portfolio-v4">
+      <CaseStudyDeepLinks />
       <a className="v4-skip" href="#main">Skip to content</a>
 
       <header className="v4-header">
@@ -29,7 +31,7 @@ export default function PortfolioV4() {
 
           <nav className="v4-nav" aria-label="Portfolio">
             <a href="#work">Work</a>
-            <a href="#experience">Experience</a>
+            <a href="#general">General</a>
             <a href="#systems">Systems</a>
             <a href="#writing">Writing</a>
           </nav>
@@ -42,7 +44,7 @@ export default function PortfolioV4() {
       </header>
 
       <div className="retro-marquee-bar">
-        <span className="sr-only">Welcome to my engineering portfolio. Explore selected projects, experience, and my résumé.</span>
+        <span className="sr-only">Explore selected projects, how I work, and my résumé.</span>
         <div className="retro-marquee-track" aria-hidden="true">
           <span>★ WELCOME TO MY CORNER OF THE INTERNET ★ FORWARD DEPLOYED ENGINEERING ★ AI SYSTEMS ★ WRITING ★</span>
           <span>★ WELCOME TO MY CORNER OF THE INTERNET ★ FORWARD DEPLOYED ENGINEERING ★ AI SYSTEMS ★ WRITING ★</span>
@@ -51,7 +53,7 @@ export default function PortfolioV4() {
 
       <nav className="retro-desktop-shortcuts" aria-label="Desktop shortcuts">
         <a href="#work"><span aria-hidden="true">▤</span>MY WORK</a>
-        <a href="#experience"><span aria-hidden="true">▣</span>EXPERIENCE</a>
+        <a href="#general"><span aria-hidden="true">▣</span>GENERAL</a>
         <a href="#systems"><span aria-hidden="true">⌘</span>SKILLS</a>
         <a href="#writing"><span aria-hidden="true">✎</span>WRITING</a>
         <a href={withBasePath(site.resumeUrl)}><span aria-hidden="true">▧</span>RESUME.PDF</a>
@@ -140,7 +142,7 @@ export default function PortfolioV4() {
                   </div>
 
                   <div className="v4-stack-line">{project.stack.join(" · ")}</div>
-                  <details className="retro-case-details">
+                  <details className="retro-case-details" id={project.id} data-case-study>
                     <summary>OPEN FULL CASE FILE <span aria-hidden="true">▸</span></summary>
                     <div className="retro-case-body">
                       <h4>THE PROBLEM</h4>
@@ -159,32 +161,9 @@ export default function PortfolioV4() {
           </div>
         </section>
 
-        <section className="v4-experience" id="experience">
-          <div className="v4-shell">
-            <div className="v4-section-head v4-section-head-light">
-              <div>
-                <p className="v4-section-label">02 · Experience</p>
-                <h2>Work that crosses boundaries.</h2>
-              </div>
-              <p>Customer context, data, model behavior, software, and operations are usually part of the same problem.</p>
-            </div>
-
-            <div className="v4-role-list">
-              {experience.map((role, index) => (
-                <article className="v4-role" key={`${role.title}-${role.period}`}>
-                  <div className="v4-role-index">{String(index + 1).padStart(2, "0")}</div>
-                  <div className="v4-role-period">{role.period}</div>
-                  <div className="v4-role-body">
-                    <h3>{role.title}</h3>
-                    <p className="v4-role-org">{role.organization}</p>
-                    <p>{role.summary}</p>
-                    <ul>
-                      {role.bullets.slice(0, 3).map((bullet) => <li key={bullet}>{bullet}</li>)}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
+        <section className="v4-general" id="general" aria-labelledby="general-heading">
+          <div className="v4-shell" id="experience">
+            <GeneralOverview />
           </div>
         </section>
 
@@ -301,7 +280,7 @@ export default function PortfolioV4() {
             <strong>SAI NITISH 98</strong>
             <a href="#home">⌂ Home</a>
             <a href="#work">▤ Selected work</a>
-            <a href="#experience">▣ Experience</a>
+            <a href="#general">▣ General</a>
             <a href="#systems">⌘ Systems</a>
             <a href="#writing">✎ Writing</a>
             <a href="#contact">✉ Contact</a>

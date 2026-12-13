@@ -154,11 +154,16 @@
 .editorial-dark { background: var(--ink); color: var(--paper); }
 .editorial-reference { display: grid; grid-template-columns: minmax(12rem, .85fr) minmax(0, 2.4fr); align-items: start; gap: clamp(1.5rem, 4vw, 4.2rem); padding-block: clamp(2.75rem, 6vw, 5.5rem); }
 .editorial-reference h2 { font-size: clamp(3.1rem, 5.1vw, 5.25rem); }
-.editorial-role { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.5fr); gap: 1.05rem; padding: 1rem 0; border-bottom: 1px solid var(--dark-rule); }
-.editorial-role h3 { font-size: 1rem; font-weight: 650; line-height: 1.4; letter-spacing: -.01em; }
-.editorial-role p { color: var(--dark-muted); font-size: .94rem; line-height: 1.4; }
-.editorial-role-labels { padding: 0 0 .55rem; color: var(--dark-muted); }
-.editorial-role-date { font-variant-numeric: tabular-nums; }
+.editorial-general .portfolio-general-intro p { max-width: 27ch; margin-top: 1rem; color: var(--dark-muted); font-size: clamp(1rem, 1.35vw, 1.2rem); }
+.editorial-general .portfolio-general-links { display: grid; justify-items: start; margin-top: .7rem; }
+.editorial-general .portfolio-general-links a, .editorial-general .portfolio-capabilities a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; color: #f1c4a4; font-size: .93rem; text-decoration: underline; text-decoration-color: #a87b61; text-underline-offset: .26em; }
+.editorial-general a:hover { text-decoration-color: currentColor; }
+.editorial-general a svg { width: 1rem; height: 1rem; flex: none; }
+.portfolio-external-arrow { rotate: -45deg; }
+.editorial-general .portfolio-capabilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.25rem, 4vw, 4rem); border-top: 1px solid var(--dark-rule); }
+.editorial-general .portfolio-capabilities li { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; padding: 1.05rem 0 .35rem; border-bottom: 1px solid var(--dark-rule); }
+.editorial-general .portfolio-capabilities h3 { margin: 0 0 .45rem; font: 400 clamp(1.8rem, 2.4vw, 2.35rem)/1.08 var(--display); letter-spacing: -.016em; }
+.editorial-general .portfolio-capabilities p { max-width: 43ch; color: var(--dark-muted); font-size: 1rem; }
 .editorial-systems { row-gap: 2.75rem; }
 .editorial-stack { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); padding-top: 1rem; }
 .editorial-stack > div { padding-inline: clamp(.65rem, 1.9vw, 1.75rem); }
@@ -230,6 +235,20 @@ html:has(.hiring-dialog[open]) { overflow: hidden; }
 .hiring-feedback { color: var(--rust); font-size: .96rem; }
 .hiring-feedback:empty { margin-top: -1rem; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-case-icon::before, .editorial-general a svg { transition: transform 160ms cubic-bezier(.2, .7, .2, 1); }
+  .editorial-general a:is(:hover, :focus-visible) svg { transform: translateX(.17rem); }
+  .hiring-dialog[open] { animation: hiring-panel-enter 240ms cubic-bezier(.22, 1, .36, 1); }
+  .hiring-dialog[open]::backdrop { animation: hiring-backdrop-enter 160ms ease-out; }
+
+  @keyframes hiring-panel-enter {
+    from { opacity: 0; transform: translate(var(--panel-enter-x, 1rem), var(--panel-enter-y, 0px)); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes hiring-backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
+}
+
 @media (max-width: 64rem) {
   .editorial-header { gap: 1rem; }
   .editorial-brand { gap: .6rem; }
@@ -271,11 +290,8 @@ html:has(.hiring-dialog[open]) { overflow: hidden; }
   .editorial-case-proof { padding-left: 0; border-left: 0; }
   .editorial-case-description, .editorial-case-proof { font-size: .93rem; }
   .editorial-case-notes, .editorial-case-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .editorial-role { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .8rem; }
-  .editorial-role-labels { display: none; }
-  .editorial-role h3 { grid-column: 1 / -1; }
-  .editorial-role > p:last-child { grid-column: 1 / -1; margin-top: .25rem; }
-  .editorial-role-date { text-align: right; }
+  .editorial-general .portfolio-general-intro p { max-width: 36ch; }
+  .hiring-dialog { --panel-enter-x: 0px; --panel-enter-y: .75rem; }
   .editorial-exploring { grid-template-columns: 1fr; gap: .6rem; }
   .editorial-exploring p, .editorial-about-copy { padding-left: 0; border-left: 0; }
   .editorial-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1rem; }
@@ -284,6 +300,7 @@ html:has(.hiring-dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 28rem) {
+  .editorial-general .portfolio-capabilities { grid-template-columns: 1fr; }
   .editorial-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0; }
   .editorial-stack > div:nth-child(odd) { padding-left: 0; border-left: 0; }
   .editorial-case-notes, .editorial-case-evidence { grid-template-columns: 1fr; }
