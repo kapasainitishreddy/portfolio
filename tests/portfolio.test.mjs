@@ -37,15 +37,19 @@ test("static homepage and retro edition use their own recruiter layouts", () => 
   assert.match(portfolio, /with heart of writer\./);
   assert.match(portfolio, /Systems, not demos\./);
   assert.match(css, /v4-project-grid/);
-  assert.match(css, /v4-role-list/);
+  assert.match(css, /v4-general/);
 });
 
-test("experience uses readable rows and never a four-column timeline", () => {
-  const css = read("src/app/portfolio-v4.css");
+test("both portfolio editions show the General overview and preserve old bookmarks", () => {
   const editorial = read("src/app/portfolio-editorial.css");
-  assert.match(css, /grid-template-columns: 54px 145px minmax\(0,1fr\)/);
-  assert.doesNotMatch(css, /repeat\(4,\s*1fr\).*v4-role/s);
-  assert.match(editorial, /\.editorial-role \{ grid-template-columns: minmax\(0, 1fr\) auto;/);
+  for (const name of ["EditorialPortfolio", "PortfolioV4"]) {
+    const source = read(`src/components/portfolio/${name}.tsx`);
+    assert.match(source, /id="general" aria-labelledby="general-heading"/);
+    assert.match(source, /id="experience"/);
+    assert.match(source, /<GeneralOverview \/>/);
+    assert.doesNotMatch(source, /@\/data\/experience/);
+  }
+  assert.match(editorial, /\.editorial-general \.portfolio-capabilities \{ grid-template-columns: 1fr;/);
 });
 
 test("GitHub Pages static export remains configured", () => {
@@ -70,7 +74,7 @@ test("Windows 98 shell offers genuine navigation and accessible case files", () 
   const css = read("src/app/portfolio-v4.css");
   assert.match(source, /retro-desktop-shortcuts/);
   assert.match(source, /<details className="retro-start-menu">/);
-  assert.match(source, /<details className="retro-case-details">/);
+  assert.match(source, /<details className="retro-case-details" id=\{project\.id\} data-case-study>/);
   assert.match(source, /project\.problem/);
   assert.match(source, /project\.whyNotEverything/);
   assert.match(source, /withBasePath\(site\.resumeUrl\)/);

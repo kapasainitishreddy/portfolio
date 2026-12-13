@@ -1,17 +1,19 @@
 import Image from "next/image";
 import { buildingItems } from "@/data/building";
-import { experience } from "@/data/experience";
 import { flagshipCaseStudies } from "@/data/flagshipCaseStudies";
 import { featuredBooks } from "@/data/novels";
 import { about, hero, site, socials, stackGroups } from "@/data/site";
 import { withBasePath } from "@/lib/basePath";
 import EditorialCaseStudy from "./EditorialCaseStudy";
+import CaseStudyDeepLinks from "./CaseStudyDeepLinks";
+import GeneralOverview from "./GeneralOverview";
 import HiringPortfolio from "./HiringPortfolio";
 import { ArrowIcon } from "./icons";
 
 export default function EditorialPortfolio() {
   return (
     <div className="editorial-portfolio" id="home">
+      <CaseStudyDeepLinks />
       <a className="editorial-skip" href="#main">Skip to content</a>
       <HiringPortfolio>
         <dl className="editorial-shell editorial-outcomes" aria-label="Selected engineering outcomes">
@@ -35,22 +37,9 @@ export default function EditorialPortfolio() {
           </div>
         </section>
 
-        <section className="editorial-dark" id="experience" aria-labelledby="experience-heading">
-          <div className="editorial-shell editorial-reference">
-            <h2 id="experience-heading">Experience</h2>
-            <div className="editorial-role-list">
-              <div className="editorial-role editorial-role-labels editorial-label" aria-hidden="true">
-                <span>Role</span><span>Workplace</span><span>Dates</span><span>Focus</span>
-              </div>
-              {experience.map((role) => (
-                <article className="editorial-role" key={`${role.title}-${role.period}`}>
-                  <h3>{role.title}</h3>
-                  <p>{role.organization}</p>
-                  <p className="editorial-role-date">{role.period.replace(" - ", " – ")}</p>
-                  <p>{role.summary}</p>
-                </article>
-              ))}
-            </div>
+        <section className="editorial-dark editorial-general" id="general" aria-labelledby="general-heading">
+          <div className="editorial-shell editorial-reference" id="experience">
+            <GeneralOverview />
           </div>
         </section>
 
