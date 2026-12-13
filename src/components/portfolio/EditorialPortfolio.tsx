@@ -6,50 +6,14 @@ import { featuredBooks } from "@/data/novels";
 import { about, hero, site, socials, stackGroups } from "@/data/site";
 import { withBasePath } from "@/lib/basePath";
 import EditorialCaseStudy from "./EditorialCaseStudy";
+import HiringPortfolio from "./HiringPortfolio";
 import { ArrowIcon } from "./icons";
 
 export default function EditorialPortfolio() {
-  const resumeUrl = withBasePath(site.resumeUrl);
-
   return (
     <div className="editorial-portfolio" id="home">
       <a className="editorial-skip" href="#main">Skip to content</a>
-      <header className="editorial-shell editorial-header">
-        <a className="editorial-brand" href="#home">
-          <span className="editorial-monogram" aria-hidden="true">{site.initials}</span>
-          <span>{site.name}</span>
-        </a>
-        <nav className="editorial-nav" aria-label="Portfolio">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#writing">Writing</a>
-        </nav>
-        <div className="editorial-header-actions">
-          <a className="editorial-resume-link" href={resumeUrl}>Résumé <ArrowIcon className="editorial-outbound" /></a>
-          <a className="editorial-button" href="#contact">Get in touch</a>
-        </div>
-      </header>
-
-      <main id="main" tabIndex={-1}>
-        <section className="editorial-shell editorial-hero" aria-labelledby="hero-heading">
-          <div className="editorial-hero-copy">
-            <h1 id="hero-heading">
-              <span>I build AI</span>{" "}
-              <span>systems people</span>{" "}
-              <em>can rely on.</em>
-            </h1>
-            <p className="editorial-hero-lede">Forward Deployed Engineer connecting data, APIs, and AI to real workflows.</p>
-            <div className="editorial-hero-actions">
-              <a className="editorial-button editorial-button-primary" href="#work">Explore selected work</a>
-              <a className="editorial-button" href={resumeUrl}>View résumé</a>
-            </div>
-            <p className="editorial-status">Open to forward-deployed and applied AI roles</p>
-          </div>
-          <div className="editorial-hero-art">
-            <Image src={withBasePath("/media/portfolio-systems.webp")} width={1402} height={1122} priority unoptimized alt="" />
-          </div>
-        </section>
-
+      <HiringPortfolio>
         <dl className="editorial-shell editorial-outcomes" aria-label="Selected engineering outcomes">
           {hero.proof.map((outcome) => (
             <div key={outcome.label}>
@@ -61,11 +25,13 @@ export default function EditorialPortfolio() {
 
         <section className="editorial-shell editorial-work" id="work" aria-labelledby="work-heading">
           <div className="editorial-split-heading">
-            <h2 id="work-heading">Selected work</h2>
-            <p>Five case studies from AI, data, and operations. Each traces the problem, the system design, and the outcome.</p>
+            <h2 id="work-heading">The work, in five scenes.</h2>
+            <p>Each scene follows a real workflow from the first problem through the system design and the outcome.</p>
           </div>
           <div className="editorial-case-list">
-            {flagshipCaseStudies.map((project) => <EditorialCaseStudy key={project.id} project={project} />)}
+            {flagshipCaseStudies.map((project, index) => (
+              <EditorialCaseStudy key={project.id} project={project} scene={index + 1} />
+            ))}
           </div>
         </section>
 
@@ -143,7 +109,7 @@ export default function EditorialPortfolio() {
             </div>
           </div>
         </section>
-      </main>
+      </HiringPortfolio>
 
       <footer className="editorial-shell editorial-footer">
         <a href="#home">{site.name}</a>

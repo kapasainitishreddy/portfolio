@@ -6,7 +6,7 @@ const siteBase = site.url.replace(/\/$/, "");
 const siteOrigin = new URL(site.url).origin;
 
 export const viewport: Viewport = {
-  themeColor: "#f4f1e7",
+  themeColor: "#f4efe4",
   width: "device-width",
   initialScale: 1,
 };
