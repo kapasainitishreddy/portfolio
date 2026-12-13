@@ -1,30 +1,11 @@
 import Image from "next/image";
 import DesktopCat from "@/components/portfolio/DesktopCat";
-import { about, hero, site, socials } from "@/data/site";
+import { about, hero, site, socials, stackGroups } from "@/data/site";
 import { experience } from "@/data/experience";
 import { flagshipCaseStudies } from "@/data/flagshipCaseStudies";
-import { novels } from "@/data/novels";
+import { featuredBooks } from "@/data/novels";
 import { buildingItems } from "@/data/building";
 import { withBasePath } from "@/lib/basePath";
-
-const coverByKey: Record<string, string> = {
-  stillFiguringItOut: "/book-covers/still-figuring-it-out.webp",
-  bareMinimum: "/book-covers/bare-minimum.webp",
-  regret: "/book-covers/regret.webp",
-  catWhoStayed: "/book-covers/the-cat-who-stayed.webp",
-  wolfOneRedMonsoon: "/book-covers/wolf-one-red-monsoon.webp",
-};
-
-const featuredBooks = novels
-  .filter((book) => book.coverKey && coverByKey[book.coverKey])
-  .slice(0, 4);
-
-const stackGroups = [
-  { label: "Build", items: ["TypeScript", "React", "Next.js", "React Native"] },
-  { label: "Serve", items: ["Python", "FastAPI", "Node.js", "REST APIs"] },
-  { label: "Data", items: ["PostgreSQL", "SQL", "Pandas", "Data pipelines"] },
-  { label: "AI systems", items: ["Agents", "RAG", "Tool calling", "Evaluations"] },
-] as const;
 
 export default function PortfolioV4() {
   return (
@@ -256,7 +237,7 @@ export default function PortfolioV4() {
               {featuredBooks.map((book) => (
                 <article className="v4-book" key={book.id}>
                   <Image
-                    src={withBasePath(coverByKey[book.coverKey!])}
+                    src={withBasePath(book.cover)}
                     alt={`Cover of ${book.title}`}
                     width={330}
                     height={495}
@@ -325,6 +306,7 @@ export default function PortfolioV4() {
             <a href="#writing">✎ Writing</a>
             <a href="#contact">✉ Contact</a>
             <a href={withBasePath(site.resumeUrl)}>▧ Open résumé</a>
+            <a href={withBasePath("/")}>← Main portfolio</a>
           </div>
         </details>
         <a className="retro-task-button" href="#home">▣ PORTFOLIO.EXE</a>

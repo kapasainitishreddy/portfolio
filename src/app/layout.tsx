@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import "./portfolio-v4.css";
 import { site, socials } from "@/data/site";
 
 const siteBase = site.url.replace(/\/$/, "");
 const siteOrigin = new URL(site.url).origin;
 
 export const viewport: Viewport = {
-  themeColor: "#c0c0c0",
+  themeColor: "#f4f1e7",
   width: "device-width",
   initialScale: 1,
 };

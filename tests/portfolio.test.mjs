@@ -9,17 +9,25 @@ test("portfolio has no personal-photo assets or references", () => {
   const source = [
     read("src/app/page.tsx"),
     read("src/app/layout.tsx"),
+    read("src/components/portfolio/EditorialPortfolio.tsx"),
     read("src/components/portfolio/PortfolioV4.tsx"),
   ].join("\n");
   assert.doesNotMatch(source, /portrait|profile\.webp|headshot|avatar/i);
 });
 
-test("homepage is the retro recruiter portfolio, not docs or 3D UI", () => {
+test("static homepage and retro edition use their own recruiter layouts", () => {
   const page = read("src/app/page.tsx");
+  const retro = read("src/app/retro/page.tsx");
+  const editorial = read("src/components/portfolio/EditorialPortfolio.tsx");
   const portfolio = read("src/components/portfolio/PortfolioV4.tsx");
   const css = read("src/app/portfolio-v4.css");
 
-  assert.match(page, /PortfolioV4/);
+  assert.match(page, /EditorialPortfolio/);
+  assert.match(retro, /PortfolioV4/);
+  assert.match(editorial, /withBasePath\("\/retro\/"\)/);
+  assert.match(portfolio, /withBasePath\("\/"\)/);
+  assert.match(editorial, /withBasePath\(site\.resumeUrl\)/);
+  assert.match(editorial, /<EditorialCaseStudy /);
   assert.doesNotMatch(page, /PortfolioDock|ThreeArtifact|DocsArticle|DocsContents/);
   assert.match(portfolio, /Engineer/);
   assert.match(portfolio, /with heart of writer\./);
@@ -30,8 +38,10 @@ test("homepage is the retro recruiter portfolio, not docs or 3D UI", () => {
 
 test("experience uses readable rows and never a four-column timeline", () => {
   const css = read("src/app/portfolio-v4.css");
+  const editorial = read("src/app/portfolio-editorial.css");
   assert.match(css, /grid-template-columns: 54px 145px minmax\(0,1fr\)/);
   assert.doesNotMatch(css, /repeat\(4,\s*1fr\).*v4-role/s);
+  assert.match(editorial, /\.editorial-role \{ grid-template-columns: minmax\(0, 1fr\) auto;/);
 });
 
 test("GitHub Pages static export remains configured", () => {
@@ -44,7 +54,7 @@ test("GitHub Pages static export remains configured", () => {
 });
 
 test("responsive and reduced-motion guards are present", () => {
-  const css = read("src/app/globals.css") + read("src/app/portfolio-v4.css");
+  const css = read("src/app/globals.css") + read("src/app/portfolio-v4.css") + read("src/app/portfolio-editorial.css");
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /max-width: 720px/);
   assert.match(css, /overflow-x: hidden/);
@@ -82,6 +92,18 @@ test("desktop kitten is a lightweight and optional local video", () => {
   assert.match(source, /Play kitten animation/);
   assert.ok(fs.statSync("public/media/desktop-kitten.mp4").size < 100_000);
   assert.ok(fs.statSync("public/media/desktop-kitten-poster.webp").size < 20_000);
+});
+
+test("book cover assets are stored as WebP images, not base64 text", () => {
+  const directory = "public/book-covers";
+  const covers = fs.readdirSync(directory).filter((name) => name.endsWith(".webp"));
+  assert.ok(covers.length > 0);
+  for (const name of covers) {
+    const bytes = fs.readFileSync(`${directory}/${name}`);
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF", name);
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP", name);
+    assert.equal(bytes.readUInt32LE(4) + 8, bytes.length, name);
+  }
 });
 
 test("static configuration supports both project and custom-domain URLs", async () => {

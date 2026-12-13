@@ -27,6 +27,13 @@ export const navItems = [
   { label: "About", href: "#about" },
 ] as const;
 
+export const stackGroups = [
+  { label: "Build", items: ["TypeScript", "React", "Next.js", "React Native"] },
+  { label: "Serve", items: ["Python", "FastAPI", "Node.js", "REST APIs"] },
+  { label: "Data", items: ["PostgreSQL", "SQL", "Pandas", "Data pipelines"] },
+  { label: "AI systems", items: ["Agents", "RAG", "Tool calling", "Evaluations"] },
+] as const;
+
 export const hero = {
   headline: "Engineer with heart of writer.",
   supporting:
